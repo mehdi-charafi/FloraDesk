@@ -1,0 +1,62 @@
+import { getPlants } from "./storage.js"
+
+export function plantsRender(arr) {
+    let plants = getPlants()
+    if(arr)plants = arr
+    let plantsSection = document.querySelector("#plants-grid")
+        plantsSection.innerHTML = ""
+        console.log(plantsSection)
+    plants.forEach(p => {
+  plantsSection.innerHTML += `<article data-plant-card class="rounded-2xl border border-[#e8ebe4] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <div class="relative h-48 bg-[#edf2e9]">
+                  <img data-field="image" src="${p.image}" class="h-full w-full object-cover" alt="${p.name}" loading="lazy" />
+                  <span data-field="critical-badge" class="absolute left-3 top-3 ${p.quantity <= 5 ? '' : 'hidden'} rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Stock critique</span>
+                  <span data-field="category" class="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-slate-700">${p.category}</span>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <h3 data-field="name" class="truncate font-semibold text-slate-900">${p.name}</h3>
+                      <p data-field="scientific-name" class="mt-0.5 truncate text-xs italic text-slate-500">${p.scientificName}</p>
+                    </div>
+                    <div class="flex shrink-0 gap-1">
+                      <button type="button" data-action="edit" data-id="${p.id}" class="grid size-8 place-items-center rounded-lg text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Modifier cette plante">
+                        <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true"><path d="m14 5 5 5M4 20l4.3-.9L19 8.4a2.1 2.1 0 0 0-3-3L5.3 16.1 4 20Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </button>
+                      <button type="button" data-action="delete" data-id="${p.id}" class="grid size-8 place-items-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-red-600" aria-label="Supprimer cette plante">
+                        <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="mt-4 flex items-end justify-between border-t border-slate-100 pt-3">
+                    <div>
+                      <p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">En stock</p>
+                      <p class="mt-1 text-sm font-semibold text-slate-800"><span data-field="quantity">${p.quantity}</span> unités</p>
+                    </div>
+                    <p data-field="price" class="text-sm font-bold text-emerald-800">${p.price} DH</p>
+                  </div>
+                </div>
+              </article>`;
+});
+
+
+    
+}
+
+export function staticsRender() {
+    let totalSection = document.querySelector("#kpi-references")
+    let quantityTotalSection = document.querySelector("#kpi-quantity")
+    let priceTotalSection = document.querySelector("#kpi-value")
+    let plants = getPlants()
+    let quantityTotal = plants.reduce((acc, curr) => {
+        return acc + Number(curr.quantity)
+    }, 0)
+    let priceTotal = plants.reduce((acc, curr) => {
+        return acc + (Number(curr.price) * Number(curr.quantity))
+    }, 0)
+
+    totalSection.textContent = plants.length
+    quantityTotalSection.textContent = quantityTotal
+    priceTotalSection.textContent = priceTotal + 
+
+}
