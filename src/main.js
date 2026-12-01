@@ -1,5 +1,5 @@
 import { loadPlants } from "./services/api.js";
-import { addPlant, getPlants, savePlants } from "./storage.js";
+import { addPlant, getPlants, modifyPlant, savePlants } from "./storage.js";
 import { closeForm, openForm, plantsRender, staticsRender } from "./ui.js";
 import { validation } from "./validation.js";
 
@@ -14,6 +14,8 @@ async function startup() {
    staticsRender()
 }
 startup()
+let editMode = false
+
 //filter
 let filter = document.querySelector("#category-filter")
 filter.addEventListener("change", (e) => {
@@ -49,10 +51,44 @@ form.addEventListener("submit", (e)=> {
   price: Number(form.elements.unitPrice.value.trim()),
   image: form.elements.imageUrl.value.trim()
 };
-    console.log(plant)
-    addPlant(plant)
+    
+    if(!editMode)addPlant(plant)
+    else modifyPlant(plant.id, plant)
     form.reset()
-closeForm()
+    closeForm()
     plantsRender()
+    editMode = false
    }
 })
+
+
+//edit + remove
+let plantsSection = document.querySelector("#plants-grid")
+plantsSection.addEventListener("click", (e)=> {
+    if(!e.target.closest("button"))return
+    let btn = e.target.closest("button")
+    let plants = getPlants()
+    if(btn.getAttribute("data-action") == "delete") {
+        let id = btn.getAttribute("data-id")
+         plants = plants.filter(p => p.id !== id) 
+        savePlants(plants)
+        plantsRender()
+        } else if(btn.getAttribute("data-action") == "edit") {
+        let id = btn.getAttribute("data-id")
+        let form = document.querySelector("#plant-form")
+        let selected = plants.find(p => p.id === id)
+        
+        //form fill
+        form.elements.id.value = selected.id
+        form.elements.name.value = selected.name
+        form.elements.scientificName.value = selected.scientificName
+        form.elements.category.value = selected.category
+        form.elements.exposure.value = selected.exposition
+        form.elements.quantity.value = selected.quantity
+        form.elements.unitPrice.value = selected.price
+        form.elements.imageUrl.value = selected.image
+        }
+        openForm()
+        editMode = true
+    });
+    

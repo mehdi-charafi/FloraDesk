@@ -47,7 +47,6 @@ export function staticsRender() {
     let quantityTotalSection = document.querySelector("#kpi-quantity")
     let priceTotalSection = document.querySelector("#kpi-value")
     let plants = getPlants()
-    console.log(plants)
     let quantityTotal = plants.reduce((acc, curr) => {
         return acc + Number(curr.quantity)
     }, 0)

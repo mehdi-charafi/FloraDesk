@@ -12,3 +12,12 @@ export function addPlant(obj) {
     plants.push(obj)
     savePlants(plants)
 }
+
+export function modifyPlant(id, obj) {
+    let plants = getPlants()
+    let index = plants.findIndex(p=> p.id == id)
+    if(index == -1)return
+    plants[index] = obj
+    savePlants(plants)
+
+}
