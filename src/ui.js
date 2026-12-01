@@ -5,7 +5,6 @@ export function plantsRender(arr) {
     if(arr)plants = arr
     let plantsSection = document.querySelector("#plants-grid")
         plantsSection.innerHTML = ""
-        console.log(plantsSection)
     plants.forEach(p => {
   plantsSection.innerHTML += `<article data-plant-card class="rounded-2xl border border-[#e8ebe4] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <div class="relative h-48 bg-[#edf2e9]">
@@ -48,6 +47,7 @@ export function staticsRender() {
     let quantityTotalSection = document.querySelector("#kpi-quantity")
     let priceTotalSection = document.querySelector("#kpi-value")
     let plants = getPlants()
+    console.log(plants)
     let quantityTotal = plants.reduce((acc, curr) => {
         return acc + Number(curr.quantity)
     }, 0)
@@ -57,6 +57,17 @@ export function staticsRender() {
 
     totalSection.textContent = plants.length
     quantityTotalSection.textContent = quantityTotal
-    priceTotalSection.textContent = priceTotal + 
+    priceTotalSection.innerHTML = `
+    ${priceTotal} <span class="text-base font-semibold text-slate-500">DH</span></p>
+    ` 
 
+}
+
+export function openForm() {
+    let dialog = document.querySelector("#plant-dialog")
+    dialog.showModal()
+}
+export function closeForm() {
+    let dialog = document.querySelector("#plant-dialog")
+    dialog.close()
 }

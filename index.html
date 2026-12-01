@@ -90,7 +90,7 @@
               <h1 id="page-title" class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Tableau de bord</h1>
               <p class="mt-2 text-sm text-slate-500">Suivez vos plantes et gardez votre inventaire à jour.</p>
             </div>
-            <button id="add-plant-button" type="button" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+            <button id="add-plant-button" type="button" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 cursor-pointer">
               <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
               Ajouter une plante
             </button>
@@ -125,7 +125,7 @@
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-sm font-medium text-slate-500">Valeur de l'inventaire</p>
-                  <p id="kpi-value" data-kpi="value" class="mt-3 text-3xl font-bold tracking-tight text-slate-900">—</p>
+                  <p id="kpi-value" data-kpi="value" class="mt-3 text-3xl font-bold tracking-tight text-slate-900">— <span class="text-base font-semibold text-slate-500">DH</span></p>
                 </div>
                 <span class="grid size-11 place-items-center rounded-xl bg-violet-50 text-violet-700">
                   <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="M12 3v18m4-14.5c-.7-1-2-1.5-4-1.5-2.2 0-3.5 1.1-3.5 2.7 0 4.5 7.5 1.8 7.5 6.3 0 1.8-1.6 3-4 3-1.8 0-3.4-.7-4.2-1.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
@@ -278,58 +278,71 @@
 
     <dialog id="plant-dialog" aria-labelledby="plant-dialog-title" class="m-auto w-[min(100%-2rem,34rem)] rounded-2xl p-0 shadow-2xl backdrop:bg-slate-950/40">
       <form id="plant-form" class="p-6 sm:p-7" novalidate>
-        <div class="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <h2 id="plant-dialog-title" class="text-xl font-bold text-slate-900">Ajouter une plante</h2>
-            <p class="mt-1 text-sm text-slate-500">Renseignez les informations de la variété.</p>
-          </div>
-          <button type="button" data-dialog-close class="grid size-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Fermer le formulaire">
-            <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-          </button>
-        </div>
-        <input id="plant-id" name="id" type="hidden" />
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="sm:col-span-2">
-            <label for="plant-name" class="mb-1.5 block text-sm font-medium text-slate-700">Nom commun <span class="text-red-600">*</span></label>
-            <input id="plant-name" name="name" required maxlength="80" autocomplete="off" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
-            <p id="plant-name-error" class="mt-1 hidden text-xs text-red-700"></p>
-          </div>
-          <div class="sm:col-span-2">
-            <label for="plant-scientific-name" class="mb-1.5 block text-sm font-medium text-slate-700">Nom scientifique</label>
-            <input id="plant-scientific-name" name="scientificName" maxlength="100" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
-          </div>
-          <div>
-            <label for="plant-category" class="mb-1.5 block text-sm font-medium text-slate-700">Catégorie <span class="text-red-600">*</span></label>
-            <select id="plant-category" name="category" required class="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10">
-              <option value="">Choisir…</option>
-              <option>Plante d'intérieur</option><option>Aromatique</option><option>Arbre fruitier</option><option>Succulente</option><option>Fleur</option>
-            </select>
-          </div>
-          <div>
-            <label for="plant-exposure" class="mb-1.5 block text-sm font-medium text-slate-700">Exposition <span class="text-red-600">*</span></label>
-            <select id="plant-exposure" name="exposure" required class="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10">
-              <option value="">Choisir…</option><option value="Soleil">Soleil</option><option value="Mi-ombre">Mi-ombre</option><option value="Ombre">Ombre</option>
-            </select>
-          </div>
-          <div>
-            <label for="plant-quantity" class="mb-1.5 block text-sm font-medium text-slate-700">Quantité <span class="text-red-600">*</span></label>
-            <input id="plant-quantity" name="quantity" type="number" min="0" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
-          </div>
-          <div>
-            <label for="plant-price" class="mb-1.5 block text-sm font-medium text-slate-700">Prix unitaire (DH) <span class="text-red-600">*</span></label>
-            <input id="plant-price" name="unitPrice" type="number" min="0" step="0.01" required inputmode="decimal" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
-          </div>
-          <div class="sm:col-span-2">
-            <label for="plant-image" class="mb-1.5 block text-sm font-medium text-slate-700">URL de l'image <span class="text-xs font-normal text-slate-400">(facultatif)</span></label>
-            <input id="plant-image" name="imageUrl" type="url" inputmode="url" placeholder="https://…" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
-          </div>
-        </div>
-        <p id="plant-form-error" role="alert" class="mt-4 hidden text-sm text-red-700"></p>
-        <div class="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button type="button" data-dialog-close class="min-h-11 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
-          <button id="plant-submit" type="submit" class="min-h-11 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Enregistrer la plante</button>
-        </div>
-      </form>
+  <div class="mb-6 flex items-start justify-between gap-4">
+    <div>
+      <h2 id="plant-dialog-title" class="text-xl font-bold text-slate-900">Ajouter une plante</h2>
+      <p class="mt-1 text-sm text-slate-500">Renseignez les informations de la variété.</p>
+    </div>
+    <button type="button" data-dialog-close class="close grid size-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-emerald-700" aria-label="Fermer le formulaire">
+      <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+  <input id="plant-id" name="id" type="hidden" />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label for="plant-name" class="mb-1.5 block text-sm font-medium text-slate-700">Nom commun <span class="text-red-600">*</span></label>
+      <input id="plant-name" name="name" required maxlength="80" autocomplete="off" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
+      <p id="plant-name-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="plant-scientific-name" class="mb-1.5 block text-sm font-medium text-slate-700">Nom scientifique</label>
+      <input id="plant-scientific-name" name="scientificName" maxlength="100" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
+      <p id="plant-scientific-name-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+    <div>
+      <label for="plant-category" class="mb-1.5 block text-sm font-medium text-slate-700">Catégorie <span class="text-red-600">*</span></label>
+      <select id="plant-category" name="category" required class="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10">
+        <option value="">Choisir…</option>
+        <option value="Plante d'intérieur">Plante d'intérieur</option>
+        <option value="Aromatique">Aromatique</option>
+        <option value="Arbre fruitier">Arbre fruitier</option>
+        <option value="Succulente">Succulente</option>
+        <option value="Plante ornementale">Plante ornementale</option>
+      </select>
+      <p id="plant-category-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+    <div>
+      <label for="plant-exposure" class="mb-1.5 block text-sm font-medium text-slate-700">Exposition <span class="text-red-600">*</span></label>
+      <select id="plant-exposure" name="exposure" required class="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10">
+        <option value="">Choisir…</option>
+        <option value="Soleil">Soleil</option>
+        <option value="Mi-ombre">Mi-ombre</option>
+        <option value="Ombre">Ombre</option>
+      </select>
+      <p id="plant-exposure-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+    <div>
+      <label for="plant-quantity" class="mb-1.5 block text-sm font-medium text-slate-700">Quantité <span class="text-red-600">*</span></label>
+      <input id="plant-quantity" name="quantity" type="number" min="0" step="1" required inputmode="numeric" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
+      <p id="plant-quantity-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+    <div>
+      <label for="plant-price" class="mb-1.5 block text-sm font-medium text-slate-700">Prix unitaire (DH) <span class="text-red-600">*</span></label>
+      <input id="plant-price" name="unitPrice" type="number" min="0" step="0.01" required inputmode="decimal" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
+      <p id="plant-price-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="plant-image" class="mb-1.5 block text-sm font-medium text-slate-700">URL de l'image <span class="text-xs font-normal text-slate-400">(facultatif)</span></label>
+      <input id="plant-image" name="imageUrl" type="url" inputmode="url" placeholder="https://…" class="min-h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm outline-none placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/10" />
+      <p id="plant-image-error" class="mt-1 text-xs text-red-700"></p>
+    </div>
+  </div>
+  <p id="plant-form-error" role="alert" class="mt-4 text-sm text-red-700"></p>
+  <div class="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+    <button type="button" data-dialog-close class="close min-h-11 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+    <button id="plant-submit" type="submit" class="min-h-11 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Enregistrer la plante</button>
+  </div>
+</form>
     </dialog>
 
     <div id="app-announcements" class="sr-only" role="status" aria-live="polite"></div>
