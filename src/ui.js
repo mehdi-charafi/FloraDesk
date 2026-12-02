@@ -1,15 +1,24 @@
+import { loadWeather } from "./services/api.js"
 import { getPlants } from "./storage.js"
 
 export function plantsRender(arr) {
+    let plantsSection = document.querySelector("#plants-grid")
+    showLoading()
     let plants = getPlants()
     if(arr)plants = arr
-    let plantsSection = document.querySelector("#plants-grid")
+    if(plants.length == 0) {
+      hideLoading()
+      showEmpty()
+      plantsSection.innerHTML = ""
+      return
+    }
+    
         plantsSection.innerHTML = ""
     plants.forEach(p => {
   plantsSection.innerHTML += `<article data-plant-card class="rounded-2xl border border-[#e8ebe4] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <div class="relative h-48 bg-[#edf2e9]">
                   <img data-field="image" src="${p.image}" class="h-full w-full object-cover" alt="${p.name}" loading="lazy" />
-                  <span data-field="critical-badge" class="absolute left-3 top-3 ${p.quantity <= 5 ? '' : 'hidden'} rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Stock critique</span>
+                  <span id="critical" data-field="critical-badge" class="absolute left-3 top-3 ${p.quantity <= 5 ? '' : 'hidden'} rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Stock critique</span>
                   <span data-field="category" class="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-slate-700">${p.category}</span>
                 </div>
                 <div class="p-4">
@@ -39,13 +48,16 @@ export function plantsRender(arr) {
 });
 
 
-    
+    hideLoading()
+    hideEmpty()
 }
 
 export function staticsRender() {
     let totalSection = document.querySelector("#kpi-references")
+    let totalSection2 = document.querySelector("#sidebar-plant-count")
     let quantityTotalSection = document.querySelector("#kpi-quantity")
     let priceTotalSection = document.querySelector("#kpi-value")
+    let criticalCount = document.querySelector("#critical-count")
     let plants = getPlants()
     let quantityTotal = plants.reduce((acc, curr) => {
         return acc + Number(curr.quantity)
@@ -55,11 +67,31 @@ export function staticsRender() {
     }, 0)
 
     totalSection.textContent = plants.length
+    totalSection2.textContent = plants.length
     quantityTotalSection.textContent = quantityTotal
     priceTotalSection.innerHTML = `
     ${priceTotal} <span class="text-base font-semibold text-slate-500">DH</span></p>
     ` 
+    let ccount = 0
+    for(let p of plants) {
+      if(p.quantity <= 5)ccount++
+    }
+    criticalCount.textContent = ccount
 
+}
+
+//Weather statics
+let temperature = document.querySelector("#weather-temperature")
+let wind = document.querySelector("#weather-wind")
+let rain = document.querySelector("#weather-rain")
+let summary = document.querySelector("#weather-advice")
+
+export async function weatherStatics(place) {
+  let data = await loadWeather(place)
+  temperature.textContent = data.temp
+  wind.textContent = data.wind
+  rain.textContent = data.rain
+  summary.textContent = data.summary
 }
 
 export function openForm() {
@@ -70,3 +102,23 @@ export function closeForm() {
     let dialog = document.querySelector("#plant-dialog")
     dialog.close()
 }
+
+// Loading & Errors
+let empty = document.querySelector("#inventory-empty")
+let loading = document.querySelector("#inventory-status")
+export function showLoading() {
+  loading.classList.remove("hidden")
+}
+
+export function hideLoading() {
+  loading.classList.add("hidden")
+}
+
+export function showEmpty() {
+  empty.classList.remove("hidden")
+}
+
+export function hideEmpty() {
+  empty.classList.add("hidden")
+}
+

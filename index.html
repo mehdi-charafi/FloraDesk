@@ -145,7 +145,6 @@
                         <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
                       </span>
                       <h2 id="weather-heading" class="text-sm font-semibold text-emerald-950">Météo de la pépinière</h2>
-                      <span id="weather-status" role="status" class="text-xs text-emerald-800/70">En attente des données météo</span>
                     </div>
                     <p class="text-xs text-emerald-900/60">Adaptez l'entretien de vos plantes aux conditions locales.</p>
                   </div>
@@ -222,7 +221,7 @@
               </div>
             </div>
 
-            <p id="inventory-status" role="status" class="mb-4 text-sm text-slate-500">Chargement de l'inventaire…</p>
+            <p id="inventory-status" role="status" class="hidden mb-4 text-sm text-slate-500">Chargement de l'inventaire…</p>
             <div id="plants-grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-live="polite" aria-busy="true"></div>
 
             <div id="inventory-empty" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
@@ -231,7 +230,7 @@
               </span>
               <h3 id="empty-title" class="mt-4 text-base font-semibold text-slate-900">Aucune plante à afficher</h3>
               <p id="empty-description" class="mt-1 text-sm text-slate-500">Ajoutez une plante ou modifiez vos filtres.</p>
-              <button type="button" data-empty-add class="mt-5 text-sm font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">Ajouter une plante</button>
+              <button id="empty-btn" type="button" data-empty-add class="mt-5 text-sm font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">Ajouter une plante</button>
             </div>
 
             <template id="plant-card-template">

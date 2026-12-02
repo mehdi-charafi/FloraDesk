@@ -21,3 +21,21 @@ export function modifyPlant(id, obj) {
     savePlants(plants)
 
 }
+
+export function getFilter() {
+    let filter = JSON.parse(localStorage.getItem("filter")) || []
+    return filter
+}
+
+export function saveFilter(arr) {
+    localStorage.setItem("filter", JSON.stringify(arr))
+}
+
+export function getSort() {
+    let sort = JSON.parse(localStorage.getItem("sort")) || ""
+    return sort
+}
+
+export function saveSort(val) {
+    localStorage.setItem("sort", JSON.stringify(val))
+}
