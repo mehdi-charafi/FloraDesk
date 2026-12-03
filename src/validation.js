@@ -1,3 +1,4 @@
+import { getPlants } from "./storage.js";
 
 export function validation(form) {
    const REGEX = {
@@ -44,7 +45,6 @@ FORM.forEach((value, key) => {
     let val = String(value || "").trim();
     console.log(val)
     if(val == ""){
-      
         if(form.elements[key]?.required) {
           errorField.textContent = ERRORS[key].required
         isValid = false
@@ -53,6 +53,13 @@ FORM.forEach((value, key) => {
           errorField.textContent = ""
         return
         }
+    }
+    if(key == "name") {
+      if(getPlants().some(p=>p.name.toLowerCase().trim() === value.toLowerCase().trim())) {
+        isValid = false
+        errorField.textContent = "Cette plante existe déjà."
+        return
+      }
     }
     if(REGEX[key]) {
     if(!REGEX[key].test(val)) {

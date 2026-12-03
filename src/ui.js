@@ -1,7 +1,10 @@
 import { loadWeather } from "./services/api.js"
 import { getPlants } from "./storage.js"
+import { sortMode, SORT } from "./main.js"
 
-export function plantsRender(arr) {
+export let currentPage = 1
+
+export function plantsRender(arr, page) {
     let plantsSection = document.querySelector("#plants-grid")
     showLoading()
     let plants = getPlants()
@@ -12,6 +15,8 @@ export function plantsRender(arr) {
       plantsSection.innerHTML = ""
       return
     }
+    if(!sortMode)plants = SORT(plants, "name-asc")
+    plants = paginateItems(plants, page)
     
         plantsSection.innerHTML = ""
     plants.forEach(p => {
@@ -94,13 +99,14 @@ export async function weatherStatics(place) {
   summary.textContent = data.summary
 }
 
+// Form
+let dialogForm = document.querySelector("#plant-dialog")
+
 export function openForm() {
-    let dialog = document.querySelector("#plant-dialog")
-    dialog.showModal()
+    dialogForm.showModal()
 }
 export function closeForm() {
-    let dialog = document.querySelector("#plant-dialog")
-    dialog.close()
+    dialogForm.close()
 }
 
 // Loading & Errors
@@ -122,3 +128,27 @@ export function hideEmpty() {
   empty.classList.add("hidden")
 }
 
+
+// Confirmation
+let dialogConfirm = document.querySelector("#delete-plant-dialog")
+export function showConfirmation() { 
+    dialogConfirm.showModal()
+}
+
+export function hideConfirmation() {
+   dialogConfirm.close()
+}
+
+//Pagination
+export function paginateItems(items, page = 1, pageSize = 20) {
+  let maxPage = Math.max(1, Math.ceil(120 / pageSize))
+  if(page > maxPage)page = maxPage
+  if(page < 1)page = 1
+  const safePage = Math.max(1, Number(page) || 1);
+  const start = (safePage - 1) * pageSize;
+  const end = start + pageSize;
+  let indicator = document.querySelector("#page-indicator")
+  indicator.textContent = `Page ${page} / ${maxPage}`
+  currentPage = page
+  return items.slice(start, end);
+}

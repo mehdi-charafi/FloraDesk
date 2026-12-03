@@ -155,6 +155,5 @@ Le développement a été structuré sur **5 jours** (du 30/11/2026 au 04/12/202
 
 * **Finalisation (Jour 5) — Tests, Persistance & Documentation :** Sauvegarde `localStorage`, tests de bout en bout, finitions responsive/accessibilité et rédaction du `README.md`.
 
-## 👤 Auteur
 
 Projet développé individuellement dans le cadre du brief **FloraDesk** (Soutenance du 07/12/2026).

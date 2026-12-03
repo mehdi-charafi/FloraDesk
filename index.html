@@ -224,6 +224,34 @@
             <p id="inventory-status" role="status" class="hidden mb-4 text-sm text-slate-500">Chargement de l'inventaire…</p>
             <div id="plants-grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-live="polite" aria-busy="true"></div>
 
+            <div id="pagination" class="mt-8 flex items-center justify-center gap-3">
+  <button
+    id="prev-page"
+    type="button"
+    aria-label="Page précédente"
+    class="grid size-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+  >
+    <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true">
+      <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <span id="page-indicator" class="min-w-20 text-center text-sm font-semibold text-slate-800">
+    Page 1 / 1
+  </span>
+
+  <button
+    id="next-page"
+    type="button"
+    aria-label="Page suivante"
+    class="grid size-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+  >
+    <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true">
+      <path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</div>
+
             <div id="inventory-empty" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
               <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                 <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true"><path d="M19.5 4.5c-7.6.1-12 2.5-12 7.5 0 2.3 1.7 4 4 4 5 0 7.4-4.4 8-11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M4.5 20c1.4-4.4 4.3-7.4 9-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
@@ -344,7 +372,59 @@
   </div>
 </form>
     </dialog>
+    
+    <dialog
+  id="delete-plant-dialog"
+  aria-labelledby="delete-dialog-title"
+  aria-describedby="delete-dialog-description"
+  class="m-auto w-[min(100%-2rem,28rem)] rounded-2xl p-0 shadow-2xl backdrop:bg-slate-950/40"
+>
+  <div class="p-6 sm:p-7">
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div class="flex items-start gap-3.5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-700" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" class="size-5">
+            <path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div>
+          <h2 id="delete-dialog-title" class="text-xl font-bold text-slate-900">Supprimer la plante</h2>
+          <p id="delete-dialog-description" class="mt-1 text-sm text-slate-500">
+            Voulez-vous vraiment supprimer <strong id="delete-plant-name" class="font-semibold text-slate-800">cette plante</strong> de l'inventaire ? Cette action est irréversible.
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        data-dialog-close
+        class="close grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-emerald-700 cursor-pointer"
+        aria-label="Fermer la fenêtre de confirmation"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
 
+    <div class="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button
+        id="cancel-delete-button"
+        type="button"
+        data-dialog-close
+        class="close min-h-11 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 cursor-pointer"
+      >
+        Annuler
+      </button>
+      <button
+        id="confirm-delete-button"
+        type="button"
+        class="min-h-11 rounded-xl bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 cursor-pointer"
+      >
+        Supprimer
+      </button>
+    </div>
+  </div>
+</dialog>
     <div id="app-announcements" class="sr-only" role="status" aria-live="polite"></div>
   </body>
 </html>

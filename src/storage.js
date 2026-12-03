@@ -1,3 +1,4 @@
+
 export function getPlants() {
     let plants = JSON.parse(localStorage.getItem("plants")) || []
     return plants

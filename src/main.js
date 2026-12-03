@@ -1,7 +1,9 @@
 import { loadPlants } from "./services/api.js";
 import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveFilter, savePlants, saveSort } from "./storage.js";
-import { closeForm, openForm, plantsRender, showEmpty, showLoading, staticsRender , weatherStatics} from "./ui.js";
+import { closeForm, hideConfirmation, openForm, paginateItems, plantsRender, showConfirmation, showEmpty, showLoading, staticsRender , weatherStatics, currentPage} from "./ui.js";
 import { validation } from "./validation.js";
+
+export let sortMode = false
 
 //startup
 async function startup() {
@@ -10,7 +12,6 @@ async function startup() {
   plants = await loadPlants()
    savePlants(plants)
    }
-   plants = SORT(plants, "name-asc")
    plantsRender(plants)
    staticsRender()
    weatherStatics()
@@ -18,7 +19,7 @@ async function startup() {
 startup()
 let editMode = false
 let filterMode = false
-let sortMode = false
+let deleteId = ""
 
 //filter
 let filter = document.querySelector("#category-filter")
@@ -110,10 +111,9 @@ form.addEventListener("submit", (e)=> {
   image: form.elements.imageUrl.value.trim()
 };
     if(editMode)modifyPlant(plant.id, plant)
-    else {
-    if(!(getPlants().some(p=> p.name.toLowerCase().trim() === plant.name.toLowerCase().trim())))addPlant(plant)
-    else window.alert("Cette plante existe déjà.")
-    }
+    else addPlant(plant)
+   
+    
     form.reset()
     closeForm()
     plantsRender()
@@ -130,9 +130,8 @@ plantsSection.addEventListener("click", (e)=> {
     let plants = getPlants()
     if(btn.getAttribute("data-action") == "delete") {
         let id = btn.getAttribute("data-id")
-         plants = plants.filter(p => p.id !== id) 
-        savePlants(plants)
-        plantsRender()
+        deleteId = id
+        showConfirmation()
         } else if(btn.getAttribute("data-action") == "edit") {
         let id = btn.getAttribute("data-id")
         let form = document.querySelector("#plant-form")
@@ -159,4 +158,25 @@ plantsSection.addEventListener("click", (e)=> {
     weatherForm.addEventListener("submit", (e)=>{
        e.preventDefault()
         weatherStatics(weatherForm.city.value)
+    })
+
+    // Confirmation popup
+    let cancelDeletion = document.querySelector("#cancel-delete-button")
+    cancelDeletion.addEventListener("click", ()=> hideConfirmation())
+
+    let confirmDeletion = document.querySelector("#confirm-delete-button")
+    confirmDeletion.addEventListener("click", ()=> {
+        let plants = getPlants()
+        plants = plants.filter(p=> p.id != deleteId)
+        savePlants(plants)
+        hideConfirmation()
+        plantsRender()
+    }
+    )
+
+    //pagination
+    let pagination = document.querySelector("#pagination")
+    pagination.addEventListener("click", (e)=> {
+        if(e.target.closest("#next-page"))plantsRender(getPlants(), currentPage +1)
+        if(e.target.closest("#prev-page"))plantsRender(getPlants(), currentPage -1)
     })
