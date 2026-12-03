@@ -29,7 +29,7 @@
 
         <nav class="mt-5 flex-1 px-4" aria-label="Navigation principale">
           <p class="px-3 pb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Espace de travail</p>
-          <a href="#dashboard" aria-current="page" class="mb-1 flex items-center gap-3 rounded-xl bg-emerald-50 px-3 py-3 text-sm font-semibold text-emerald-800">
+          <a href="#dashboard" aria-current="page" class="mb-1 flex items-center gap-3 rounded-xl hover:bg-slate-50 hover:text-slate-900 px-3 py-3 text-sm font-semibold text-slate-600">
             <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7" /></svg>
             Tableau de bord
           </a>
@@ -150,7 +150,8 @@
                   </div>
                   <form id="weather-form" class="flex w-full gap-2 sm:w-auto" aria-label="Rechercher la météo d'une ville">
                     <label class="sr-only" for="weather-city">Ville pour la météo</label>
-                    <input id="weather-city" name="city" list="moroccan-cities" value="Safi" autocomplete="off" class="min-h-10 min-w-0 flex-1 rounded-xl border border-emerald-900/10 bg-white px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 sm:w-44 sm:flex-none" />
+                    <input id="weather-city" name="city" list="moroccan-cities" autocomplete="off" placeholder="Entrez votre ville..." class="min-h-10 min-w-0 flex-1 rounded-xl border border-emerald-900/10 bg-white px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 sm:w-44 sm:flex-none" />
+                    <p id="result"></p>
                     <datalist id="moroccan-cities">
                       <option value="Safi"></option><option value="Rabat"></option><option value="Youssoufia"></option><option value="Nador"></option><option value="Casablanca"></option><option value="Agadir"></option><option value="Marrakech"></option><option value="Meknès"></option>
                     </datalist>

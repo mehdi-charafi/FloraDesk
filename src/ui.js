@@ -144,8 +144,7 @@ export function paginateItems(items, page = 1, pageSize = 20) {
   let maxPage = Math.max(1, Math.ceil(120 / pageSize))
   if(page > maxPage)page = maxPage
   if(page < 1)page = 1
-  const safePage = Math.max(1, Number(page) || 1);
-  const start = (safePage - 1) * pageSize;
+  const start = (page - 1) * pageSize;
   const end = start + pageSize;
   let indicator = document.querySelector("#page-indicator")
   indicator.textContent = `Page ${page} / ${maxPage}`

@@ -14,7 +14,6 @@ async function startup() {
    }
    plantsRender(plants)
    staticsRender()
-   weatherStatics()
 }
 startup()
 let editMode = false
@@ -46,10 +45,11 @@ sort.addEventListener("change", (e)=> {
     if(filterMode) {
         plants = getFilter()
     }
+    sortMode = true
     plants = SORT(plants, value)
     saveSort(value)
     plantsRender(plants)
-    sortMode = true
+    
 })
 
 export function SORT(plants, value) {
@@ -71,8 +71,7 @@ if(value == "name-asc") {
 
 //search
 let search = document.querySelector("#plant-search")
-search.addEventListener("keydown", (e)=> {
-    if(!(e.key === "Enter"))return
+search.addEventListener("input", (e)=> {
     let plants = getPlants()
     let value = e.target.value
     if(value.trim() === "") {
@@ -82,7 +81,7 @@ search.addEventListener("keydown", (e)=> {
     if(filterMode) {
         plants = getFilter()
     }
-        let match = plants.filter(p => p.name.toLowerCase().trim() === value.toLowerCase().trim())
+        let match = plants.filter(p => p.name.toLowerCase().trim().includes(value.toLowerCase().trim()))
         plantsRender(match)
 })
 
@@ -117,6 +116,7 @@ form.addEventListener("submit", (e)=> {
     form.reset()
     closeForm()
     plantsRender()
+    staticsRender()
     editMode = false
    }
 })
@@ -158,6 +158,7 @@ plantsSection.addEventListener("click", (e)=> {
     weatherForm.addEventListener("submit", (e)=>{
        e.preventDefault()
         weatherStatics(weatherForm.city.value)
+        weatherForm.reset()
     })
 
     // Confirmation popup
@@ -171,6 +172,7 @@ plantsSection.addEventListener("click", (e)=> {
         savePlants(plants)
         hideConfirmation()
         plantsRender()
+        staticsRender()
     }
     )
 
