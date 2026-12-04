@@ -1,3 +1,5 @@
+
+
 //Plants
 export async function loadPlants() {
     try {
@@ -8,6 +10,7 @@ export async function loadPlants() {
         return data
     } catch(err) {
         console.log(`Fetch failed: ${err}`)
+        return false
     }
 }
 
@@ -35,7 +38,7 @@ export async function loadWeather(place = DEFAULT_PLACE_ID) {
       wind: Number(current.wind?.speed ?? 0),
     };
   } catch (err) {
-    console.error("Weather error:", err);
-    throw err;
+    console.error(err);
+    return false
   }
 }

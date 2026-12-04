@@ -93,6 +93,10 @@ let summary = document.querySelector("#weather-summary")
 export async function weatherStatics(place) {
   if(!place) place = getCity()
   let data = await loadWeather(place)
+  if(!data) {
+     showTopRightAlert("le nom de la ville est invalide")
+     return
+  }
   temperature.textContent = data.temp
   wind.textContent = data.wind
   rain.textContent = data.rain
@@ -151,3 +155,37 @@ export function paginateItems(items, page = 1, pageSize = 20) {
   currentPage = page
   return items.slice(start, end);
 }
+
+
+
+// show alert 
+let toastTimeout;
+let hideTimeout;
+
+export function showTopRightAlert(message) {
+  
+    let toast = document.createElement("div");
+    toast.className =
+      "fixed top-20 right-5 z-40 hidden max-w-sm rounded-xl border border-red-200 bg-white px-4 py-3 text-sm font-medium text-red-800 shadow-lg opacity-0 transition-all duration-200";
+    document.body.appendChild(toast);
+  
+
+  clearTimeout(toastTimeout);
+  clearTimeout(hideTimeout);
+
+  toast.textContent = message;
+  toast.classList.remove("hidden");
+
+  requestAnimationFrame(() => {
+    toast.classList.remove("opacity-0");
+  });
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.add("opacity-0");
+    hideTimeout = setTimeout(() => {
+      toast.classList.add("hidden");
+    }, 200);
+  }, 3000);
+}
+
+
