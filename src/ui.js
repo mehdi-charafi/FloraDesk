@@ -141,7 +141,7 @@ export function hideConfirmation() {
 
 //Pagination
 export function paginateItems(items, page = 1, pageSize = 20) {
-  let maxPage = Math.max(1, Math.ceil(120 / pageSize))
+  let maxPage = Math.max(1, Math.ceil(items.length / pageSize))
   if(page > maxPage)page = maxPage
   if(page < 1)page = 1
   const start = (page - 1) * pageSize;

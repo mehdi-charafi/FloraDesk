@@ -78,7 +78,7 @@
                 <span class="size-1.5 rounded-full bg-emerald-600"></span>
                 Inventaire actif
               </span>
-              <span class="grid size-9 place-items-center rounded-full bg-[#e6eee2] text-sm font-bold text-emerald-800" aria-label="Profil équipe pépinière">FP</span>
+              <span class="grid size-9 place-items-center rounded-full bg-[#e6eee2] text-sm font-bold text-emerald-800" aria-label="Profil équipe pépinière">MC</span>
             </div>
           </div>
         </header>
@@ -223,8 +223,16 @@
 
             <p id="inventory-status" role="status" class="hidden mb-4 text-sm text-slate-500">Chargement de l'inventaire…</p>
             <div id="plants-grid" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" aria-live="polite" aria-busy="true"></div>
-
+            <div id="inventory-empty" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+              <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
+                <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true"><path d="M19.5 4.5c-7.6.1-12 2.5-12 7.5 0 2.3 1.7 4 4 4 5 0 7.4-4.4 8-11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M4.5 20c1.4-4.4 4.3-7.4 9-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+              </span>
+              <h3 id="empty-title" class="mt-4 text-base font-semibold text-slate-900">Aucune plante à afficher</h3>
+              <p id="empty-description" class="mt-1 text-sm text-slate-500">Ajoutez une plante ou modifiez vos filtres.</p>
+              <button id="empty-btn" type="button" data-empty-add class="mt-5 text-sm font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">Ajouter une plante</button>
+            </div>
             <div id="pagination" class="mt-8 flex items-center justify-center gap-3">
+              
   <button
     id="prev-page"
     type="button"
@@ -252,14 +260,7 @@
   </button>
 </div>
 
-            <div id="inventory-empty" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-              <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
-                <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true"><path d="M19.5 4.5c-7.6.1-12 2.5-12 7.5 0 2.3 1.7 4 4 4 5 0 7.4-4.4 8-11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M4.5 20c1.4-4.4 4.3-7.4 9-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-              </span>
-              <h3 id="empty-title" class="mt-4 text-base font-semibold text-slate-900">Aucune plante à afficher</h3>
-              <p id="empty-description" class="mt-1 text-sm text-slate-500">Ajoutez une plante ou modifiez vos filtres.</p>
-              <button id="empty-btn" type="button" data-empty-add class="mt-5 text-sm font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">Ajouter une plante</button>
-            </div>
+
 
             <template id="plant-card-template">
               <article data-plant-card class="overflow-hidden rounded-2xl border border-[#e8ebe4] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -425,6 +426,5 @@
     </div>
   </div>
 </dialog>
-    <div id="app-announcements" class="sr-only" role="status" aria-live="polite"></div>
   </body>
 </html>

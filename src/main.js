@@ -7,6 +7,7 @@ import { validation } from "./validation.js";
 export let sortMode = false
 export let filterMode = false
 export let searchMode = false
+let editMode = false
 
 //startup
 async function startup() {
