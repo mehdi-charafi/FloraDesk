@@ -1,9 +1,12 @@
+import { Organisation } from "./Organisation.js";
 import { loadPlants } from "./services/api.js";
-import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveFilter, savePlants, saveSort } from "./storage.js";
+import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveFilter, savePlants, saveSearch, saveSort } from "./storage.js";
 import { closeForm, hideConfirmation, openForm, paginateItems, plantsRender, showConfirmation, showEmpty, showLoading, staticsRender , weatherStatics, currentPage} from "./ui.js";
 import { validation } from "./validation.js";
 
 export let sortMode = false
+export let filterMode = false
+export let searchMode = false
 
 //startup
 async function startup() {
@@ -12,12 +15,10 @@ async function startup() {
   plants = await loadPlants()
    savePlants(plants)
    }
-   plantsRender(plants)
+   Organisation()
    staticsRender()
 }
 startup()
-let editMode = false
-let filterMode = false
 let deleteId = ""
 
 //filter
@@ -25,64 +26,39 @@ let filter = document.querySelector("#category-filter")
 filter.addEventListener("change", (e) => {
     let value = e.target.value
     if(value == "") {
-        filterMode = false
         plantsRender()
+    filterMode = false
         return
     }
-    let plants = getPlants()
-    plants = plants.filter(p => p?.category == value)
-    saveFilter(plants)
-    if(sortMode)SORT(plants, getSort())
-    plantsRender(plants)
     filterMode = true
+    saveFilter(value)
+    Organisation()
 })
 
 //sort
 let sort = document.querySelector("#sort-select")
 sort.addEventListener("change", (e)=> {
     let value = e.target.value
-    let plants = getPlants()
-    if(filterMode) {
-        plants = getFilter()
-    }
     sortMode = true
-    plants = SORT(plants, value)
     saveSort(value)
-    plantsRender(plants)
+   Organisation()
     
 })
 
-export function SORT(plants, value) {
-if(value == "name-asc") {
-        plants.sort((a,b)=> (a.name).localeCompare(b.name))
-    } else if (value == "name-desc") {
-        plants.sort((a,b)=> (b.name).localeCompare(a.name))
-    } else if (value == "price-asc") {
-        plants.sort((a,b)=> a.price - b.price)
-    } else if (value == "price-desc") {
-        plants.sort((a,b)=> b.price - a.price)
-    } else if (value == "quantity-asc") {
-        plants.sort((a,b)=> a.quantity - b.quantity)
-    } else if (value == "quantity-desc") {
-        plants.sort((a,b)=> b.quantity - a.quantity)
-    }
-    return plants
-}
+
 
 //search
 let search = document.querySelector("#plant-search")
 search.addEventListener("input", (e)=> {
-    let plants = getPlants()
     let value = e.target.value
     if(value.trim() === "") {
         plantsRender()
+        searchMode = false
         return
     }
-    if(filterMode) {
-        plants = getFilter()
-    }
-        let match = plants.filter(p => p.name.toLowerCase().trim().includes(value.toLowerCase().trim()))
-        plantsRender(match)
+    searchMode = true
+    saveSearch(value)
+        Organisation()
 })
 
 
@@ -179,6 +155,6 @@ plantsSection.addEventListener("click", (e)=> {
     //pagination
     let pagination = document.querySelector("#pagination")
     pagination.addEventListener("click", (e)=> {
-        if(e.target.closest("#next-page"))plantsRender(getPlants(), currentPage +1)
-        if(e.target.closest("#prev-page"))plantsRender(getPlants(), currentPage -1)
+        if(e.target.closest("#next-page")) Organisation(currentPage + 1)
+        if(e.target.closest("#prev-page")) Organisation(currentPage - 1)
     })

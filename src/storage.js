@@ -24,19 +24,28 @@ export function modifyPlant(id, obj) {
 }
 
 export function getFilter() {
-    let filter = JSON.parse(localStorage.getItem("filter")) || []
+    let filter = sessionStorage.getItem("filter") || ""
     return filter
 }
 
-export function saveFilter(arr) {
-    localStorage.setItem("filter", JSON.stringify(arr))
+export function saveFilter(val) {
+    sessionStorage.setItem("filter", val)
 }
 
 export function getSort() {
-    let sort = JSON.parse(localStorage.getItem("sort")) || ""
+    let sort = sessionStorage.getItem("sort") || ""
     return sort
 }
 
 export function saveSort(val) {
-    localStorage.setItem("sort", JSON.stringify(val))
+    sessionStorage.setItem("sort", val)
+}
+
+export function getSearch() {
+    let search = sessionStorage.getItem("search") || ""
+    return search
+}
+
+export function saveSearch(val) {
+    sessionStorage.setItem("search", val)
 }

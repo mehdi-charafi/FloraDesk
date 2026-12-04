@@ -1,10 +1,10 @@
 import { loadWeather } from "./services/api.js"
 import { getPlants } from "./storage.js"
-import { sortMode, SORT } from "./main.js"
 
 export let currentPage = 1
 
-export function plantsRender(arr, page) {
+export function plantsRender(arr, page = 1) {
+
     let plantsSection = document.querySelector("#plants-grid")
     showLoading()
     let plants = getPlants()
@@ -15,7 +15,6 @@ export function plantsRender(arr, page) {
       plantsSection.innerHTML = ""
       return
     }
-    if(!sortMode)plants = SORT(plants, "name-asc")
     plants = paginateItems(plants, page)
     
         plantsSection.innerHTML = ""
