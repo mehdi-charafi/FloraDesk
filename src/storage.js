@@ -49,3 +49,12 @@ export function getSearch() {
 export function saveSearch(val) {
     sessionStorage.setItem("search", val)
 }
+
+export function getCity() {
+    let city = localStorage.getItem("city") || ""
+    return city
+}
+
+export function saveCity(val) {
+    localStorage.setItem("city", val)
+}

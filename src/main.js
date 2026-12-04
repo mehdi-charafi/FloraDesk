@@ -1,6 +1,6 @@
 import { Organisation } from "./Organisation.js";
 import { loadPlants } from "./services/api.js";
-import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveFilter, savePlants, saveSearch, saveSort } from "./storage.js";
+import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveCity, saveFilter, savePlants, saveSearch, saveSort } from "./storage.js";
 import { closeForm, hideConfirmation, openForm, paginateItems, plantsRender, showConfirmation, showEmpty, showLoading, staticsRender , weatherStatics, currentPage} from "./ui.js";
 import { validation } from "./validation.js";
 
@@ -17,6 +17,7 @@ async function startup() {
    }
    Organisation()
    staticsRender()
+   weatherStatics()
 }
 startup()
 let deleteId = ""
@@ -133,7 +134,9 @@ plantsSection.addEventListener("click", (e)=> {
     let weatherForm = document.querySelector("#weather-form")
     weatherForm.addEventListener("submit", (e)=>{
        e.preventDefault()
-        weatherStatics(weatherForm.city.value)
+       let value = weatherForm.city.value
+        weatherStatics(value)
+        saveCity(value)
         weatherForm.reset()
     })
 

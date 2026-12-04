@@ -1,5 +1,5 @@
 import { loadWeather } from "./services/api.js"
-import { getPlants } from "./storage.js"
+import { getCity, getPlants } from "./storage.js"
 
 export let currentPage = 1
 
@@ -88,14 +88,15 @@ export function staticsRender() {
 let temperature = document.querySelector("#weather-temperature")
 let wind = document.querySelector("#weather-wind")
 let rain = document.querySelector("#weather-rain")
-let summary = document.querySelector("#weather-advice")
+let summary = document.querySelector("#weather-summary")
 
 export async function weatherStatics(place) {
+  if(!place) place = getCity()
   let data = await loadWeather(place)
   temperature.textContent = data.temp
   wind.textContent = data.wind
   rain.textContent = data.rain
-  summary.textContent = data.summary
+  summary.textContent = `${place} - Maroc : ${data.summary}`
 }
 
 // Form
