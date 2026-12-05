@@ -43,7 +43,6 @@ FORM.forEach((value, key) => {
           let errorField = form.elements[key].nextElementSibling
           
     let val = String(value || "").trim();
-    console.log(val)
     if(val == ""){
         if(form.elements[key]?.required) {
           errorField.textContent = ERRORS[key].required

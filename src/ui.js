@@ -94,13 +94,14 @@ export async function weatherStatics(place) {
   if(!place) place = getCity()
   let data = await loadWeather(place)
   if(!data) {
-     showTopRightAlert("le nom de la ville est invalide")
-     return
+     showTopRightAlert("le nom de la ville est invalide", true)
+     return false
   }
   temperature.textContent = data.temp
   wind.textContent = data.wind
   rain.textContent = data.rain
   summary.textContent = `${place} - Maroc : ${data.summary}`
+  return true
 }
 
 // Form
@@ -136,6 +137,7 @@ export function hideEmpty() {
 // Confirmation
 let dialogConfirm = document.querySelector("#delete-plant-dialog")
 export function showConfirmation() { 
+  console.trace(showConfirmation)
     dialogConfirm.showModal()
 }
 
@@ -162,14 +164,15 @@ export function paginateItems(items, page = 1, pageSize = 20) {
 let toastTimeout;
 let hideTimeout;
 
-export function showTopRightAlert(message) {
+export function showTopRightAlert(message, warn) {
   
     let toast = document.createElement("div");
-    toast.className =
-      "fixed top-20 right-5 z-40 hidden max-w-sm rounded-xl border border-red-200 bg-white px-4 py-3 text-sm font-medium text-red-800 shadow-lg opacity-0 transition-all duration-200";
-    document.body.appendChild(toast);
-  
-
+    if(warn) {
+    toast.className = "fixed top-20 right-5 z-40 hidden max-w-sm rounded-xl border border-red-200 bg-white px-4 py-3 text-sm font-medium text-red-800 shadow-lg opacity-0 transition-all duration-200";
+    } else {
+toast.className = "fixed top-20 right-5 z-50 hidden max-w-sm rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-lg opacity-0 transition-all duration-200";
+    }
+  document.body.appendChild(toast);
   clearTimeout(toastTimeout);
   clearTimeout(hideTimeout);
 

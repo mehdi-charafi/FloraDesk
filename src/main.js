@@ -1,7 +1,7 @@
 import { Organisation } from "./Organisation.js";
 import { loadPlants } from "./services/api.js";
 import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveCity, saveFilter, savePlants, saveSearch, saveSort } from "./storage.js";
-import { closeForm, hideConfirmation, openForm, paginateItems, plantsRender, showConfirmation, showEmpty, showLoading, staticsRender , weatherStatics, currentPage} from "./ui.js";
+import { closeForm, hideConfirmation, openForm, paginateItems, plantsRender, showConfirmation, showEmpty, showLoading, staticsRender , weatherStatics, currentPage, showTopRightAlert} from "./ui.js";
 import { validation } from "./validation.js";
 
 export let sortMode = false
@@ -28,8 +28,8 @@ let filter = document.querySelector("#category-filter")
 filter.addEventListener("change", (e) => {
     let value = e.target.value
     if(value == "") {
-        plantsRender()
-    filterMode = false
+        filterMode = false
+        Organisation()
         return
     }
     filterMode = true
@@ -54,7 +54,7 @@ let search = document.querySelector("#plant-search")
 search.addEventListener("input", (e)=> {
     let value = e.target.value
     if(value.trim() === "") {
-        plantsRender()
+        Organisation()
         searchMode = false
         return
     }
@@ -93,8 +93,10 @@ form.addEventListener("submit", (e)=> {
     
     form.reset()
     closeForm()
-    plantsRender()
+    Organisation()
     staticsRender()
+    if(editMode) showTopRightAlert("La plant est modifiée")
+    else showTopRightAlert("la plante est ajoutée")
     editMode = false
    }
 })
@@ -125,19 +127,19 @@ plantsSection.addEventListener("click", (e)=> {
         form.elements.unitPrice.value = selected.price
         form.elements.imageUrl.value = selected.image
         openForm()
+        editMode = true
         }
         
-        editMode = true
+        
     });
     
     
     //Weather
     let weatherForm = document.querySelector("#weather-form")
-    weatherForm.addEventListener("submit", (e)=>{
+    weatherForm.addEventListener("submit", async (e)=>{
        e.preventDefault()
        let value = weatherForm.city.value
-        weatherStatics(value)
-        saveCity(value)
+        if(await weatherStatics(value))saveCity(value)
         weatherForm.reset()
     })
 
@@ -151,8 +153,9 @@ plantsSection.addEventListener("click", (e)=> {
         plants = plants.filter(p=> p.id != deleteId)
         savePlants(plants)
         hideConfirmation()
-        plantsRender()
+        Organisation()
         staticsRender()
+        showTopRightAlert("la plant est suprimé")
     }
     )
 
