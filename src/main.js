@@ -54,8 +54,8 @@ let search = document.querySelector("#plant-search")
 search.addEventListener("input", (e)=> {
     let value = e.target.value
     if(value.trim() === "") {
-        Organisation()
         searchMode = false
+        Organisation() 
         return
     }
     searchMode = true

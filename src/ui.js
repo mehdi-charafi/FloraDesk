@@ -100,7 +100,7 @@ export async function weatherStatics(place) {
   temperature.textContent = data.temp
   wind.textContent = data.wind
   rain.textContent = data.rain
-  summary.textContent = `${place} - Maroc : ${data.summary}`
+  summary.textContent = `${place.toUpperCase()} - Maroc : ${data.summary}`
   return true
 }
 
