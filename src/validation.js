@@ -6,7 +6,7 @@ export function validation(form) {
   scientificName: /^[A-Za-zÀ-ÿ×' .-]{2,80}$/,
   quantity: /^(0|[1-9]\d*)$/,
   unitPrice: /^(0|[1-9]\d*)([.,]\d{1,2})?$/,
-  imageUrl: /^(https?:\/\/.+|(\.{1,2}\/)?[\w./-]+\.(png|jpe?g|webp|gif|svg))$/i,
+  imageUrl: /^(https?:\/\/[^\s?#]+|(\.{1,2}\/)?[\w./-]+)\.(png|jpe?g|webp|gif|svg)(\?[^\s#]*)?$/i
 };
 
 const ERRORS = {

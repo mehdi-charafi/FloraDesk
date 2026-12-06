@@ -1,7 +1,7 @@
 import { Organisation } from "./Organisation.js";
 import { loadPlants } from "./services/api.js";
-import { addPlant, getFilter, getPlants, getSort, modifyPlant, saveCity, saveFilter, savePlants, saveSearch, saveSort } from "./storage.js";
-import { closeForm, hideConfirmation, openForm, paginateItems, plantsRender, showConfirmation, showEmpty, showLoading, staticsRender , weatherStatics, currentPage, showTopRightAlert} from "./ui.js";
+import { addPlant,getPlants,modifyPlant, saveCity, saveFilter, savePlants, saveSearch, saveSort } from "./storage.js";
+import { closeForm, hideConfirmation, openForm, showConfirmation, staticsRender , weatherStatics, currentPage, showTopRightAlert} from "./ui.js";
 import { validation } from "./validation.js";
 
 export let sortMode = false
@@ -62,7 +62,6 @@ search.addEventListener("input", (e)=> {
     saveSearch(value)
         Organisation()
 })
-
 
 //form
 let form = document.querySelector("#plant-form")

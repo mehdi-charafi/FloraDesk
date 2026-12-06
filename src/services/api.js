@@ -29,13 +29,13 @@ export async function loadWeather(place = DEFAULT_PLACE_ID) {
     }
 
     const data = await response.json();
-    const current = data.current ?? {};
+    const current = data.current;
     return {
-      temp: Math.round(Number(current.temperature ?? 0)),
-      summary: current.summary ?? "Indisponible",
-      iconNum: current.icon_num ?? 1,
-      rain: Number(current.precipitation?.total ?? 0),
-      wind: Number(current.wind?.speed ?? 0),
+      temp: Math.round(Number(current.temperature)),
+      summary: current.summary,
+      iconNum: current.icon_num,
+      rain: Number(current.precipitation.total),
+      wind: Number(current.wind.speed),
     };
   } catch (err) {
     console.error(err);
