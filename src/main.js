@@ -7,6 +7,7 @@ import { validation } from "./validation.js";
 export let sortMode = false
 export let filterMode = false
 export let searchMode = false
+export let invalid = false
 let editMode = false
 
 //startup
@@ -139,6 +140,7 @@ plantsSection.addEventListener("click", (e)=> {
        e.preventDefault()
        let value = weatherForm.city.value
         if(await weatherStatics(value))saveCity(value)
+            else invalid = true
         weatherForm.reset()
     })
 

@@ -1,5 +1,6 @@
 import { loadWeather } from "./services/api.js"
 import { getCity, getPlants } from "./storage.js"
+import { invalid } from "./main.js"
 
 export let currentPage = 1
 
@@ -93,9 +94,12 @@ let summary = document.querySelector("#weather-summary")
 export async function weatherStatics(place) {
   if(!place) place = getCity()
   let data = await loadWeather(place)
-  if(!data) {
+console.log(invalid)
+  if(!data && invalid) {
      showTopRightAlert("le nom de la ville est invalide", true)
      return false
+  } else if (!data) {
+    return false
   }
   temperature.textContent = data.temp
   wind.textContent = data.wind
